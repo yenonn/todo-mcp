@@ -13,6 +13,74 @@ A todo list [MCP (Model Context Protocol)](https://modelcontextprotocol.io) serv
 
 Tasks are stored in `tasks.json` in the directory where the server is launched.
 
+## Project Setup (from scratch)
+
+If you want to recreate this project yourself rather than cloning it:
+
+**1. Initialise the project**
+
+```bash
+mkdir todo-mcp && cd todo-mcp
+npm init -y
+```
+
+**2. Install dependencies**
+
+```bash
+# Runtime
+npm install @modelcontextprotocol/sdk
+
+# Dev
+npm install -D typescript tsx @types/node
+```
+
+**3. Configure TypeScript**
+
+Create `tsconfig.json`:
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
+```
+
+> `module: "Node16"` and `moduleResolution: "Node16"` are required so that `.js` extension imports (used by the MCP SDK) resolve correctly.
+
+**4. Add the start script**
+
+In `package.json`, add:
+
+```json
+"scripts": {
+  "start": "tsx src/index.ts"
+}
+```
+
+`tsx` runs TypeScript directly without a build step, which is why no compile command is needed during development.
+
+**5. Create your server**
+
+```bash
+mkdir src
+touch src/index.ts
+```
+
+The entry point is `src/index.ts`. Import from `@modelcontextprotocol/sdk/server/mcp.js` for `McpServer` and `@modelcontextprotocol/sdk/server/stdio.js` for `StdioServerTransport`. `zod` is available as a transitive dependency of the SDK and can be imported directly.
+
+---
+
 ## Install
 
 **1. Clone and install dependencies**
